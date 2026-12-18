@@ -260,9 +260,10 @@ The application is designed to deploy cleanly with separate frontend and backend
 
 ## What I Would Improve Next
 
-Extend the data-quality and anomaly-detection capabilities using configurable validation rules and historical comparisons to identify unusual changes in traffic, error rates, and operating costs.
+Extend the data-quality and anomaly-detection capabilities using configurable validation rules and historical comparisons to identify unusual changes in traffic, error rates, and operating costs — and turn those findings into clear, actionable recommendations for decision-making.
 
 Specifically, I would like to add:
 - A configurable rule file (for example, YAML or JSON) defining expected schema bounds, allowed service/region lists, and per-service alert thresholds without changing application code.
 - Rolling historical baselines (such as 7-day moving averages) to distinguish normal weekday/weekend shifts from genuinely unusual spikes or drops in requests, error rates, and costs.
 - Clearer anomaly drill-down views linking flagged records and unusual dates to affected services, regions, and potential billing or telemetry root causes.
+- Data-driven action recommendations that analyze observed trends and anomalies to suggest concrete next steps (for example, capacity scaling, reliability investigations, or cost-optimization actions) to support faster operational and business decisions.
