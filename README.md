@@ -6,6 +6,18 @@ Built with **FastAPI**, **React**, **Vite**, and **Recharts**, with a strict foc
 
 ---
 
+## Live Deployment
+
+- **Frontend (Vercel):** https://nexops-mu.vercel.app
+- **Backend API (Render):** https://nex-ops.onrender.com
+- **API Docs (Swagger):** https://nex-ops.onrender.com/docs
+- **Health Check:** https://nex-ops.onrender.com/health
+- **GitHub Repository:** https://github.com/yodhanjn/NexOps
+
+> On Render's free tier, the first request after inactivity may take ~30–60 seconds while the backend wakes up.
+
+---
+
 ## Features
 
 - **Executive Overview (Section A)** — 6 headline KPI cards (Total Requests, Total Errors, Overall Error Rate, Total Reported Cost, Average Daily p95 Latency, Records Analysed) with methodology disclosures and live reconciliation checks.
@@ -230,13 +242,19 @@ npm run build
 
 The application is designed to deploy cleanly with separate frontend and backend services:
 
-- **Backend (FastAPI)**:
-  - Install dependencies from `backend/requirements.txt`.
-  - Start command: `uvicorn main:app --host 0.0.0.0 --port $PORT` (from `backend/`).
-  - Set `CORS_ORIGINS` to your deployed frontend URL (comma-separated if multiple).
-- **Frontend (React + Vite)**:
-  - Build command: `npm run build` (from `frontend/`), publishing `frontend/dist`.
-  - Set `VITE_API_URL` to your deployed backend URL (for example, `https://your-api.example.com`).
+- **Backend (FastAPI on Render)**:
+  - Root directory: `backend`
+  - Install dependencies from `backend/requirements.txt` (`pip install -r requirements.txt`).
+  - Start command: `uvicorn main:app --host 0.0.0.0 --port $PORT`.
+  - Health check path: `/health`.
+  - Environment variables:
+    - `PYTHON_VERSION` = `3.12.16`
+    - `CORS_ORIGINS` = `https://nexops-mu.vercel.app` (no trailing slash; comma-separated if multiple)
+- **Frontend (React + Vite on Vercel)**:
+  - Root directory: `frontend`
+  - Build command: `npm run build`, publishing `dist`.
+  - Environment variable (type: **Config**):
+    - `VITE_API_URL` = `https://nex-ops.onrender.com` (no trailing slash)
 
 ---
 
